@@ -233,3 +233,12 @@ aarch64-linux-gnu-gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror workflow_dem
 板A硬件序列号缺项已在后续配置时补齐：`3bf8222fe1417f6a`，依据为[配置前实际输出](../04_references/interfaces/board_a/20261102_configuration/preflight.log)。上方历史核查表仍保留当时的记录范围。
 
 只补文字标记；原始日志、截图、JSON、校验清单和归档包未改，未连接或改动板卡。
+
+<a id="rk3576-gpio-v2-toolchain-20261201"></a>
+## RK3576 交叉编译工具包与 I485 编译（2026-12-01）
+
+本次检查在电脑的 WSL 环境 `RK3576-Build-22.04` 进行，工具包供两块板共用。用户提供的 I485 调试源码 `rs485TestCopy.c` 用 Linux GPIO v2 接口申请引脚和设置电平。泰山派 SDK 的 GCC 10.3.1 自带 Linux 4.20.13 头文件。编译该源码时提示 `gpio_v2_line_request` 类型不完整、`GPIO_V2_GET_LINE_IOCTL` 未声明，编译退出码为 1。
+
+用泰山派 SDK 的 Linux 6.1.99 内核源码导出供应用使用的 `linux/gpio.h`。内核基线提交为 `bf3e03f69e6a3b766dc6356a7475e8ad64a48a98`，源文件为 `include/uapi/linux/gpio.h`，导出使用内核的 `scripts/headers_install.sh`。工具包中的编译器、目标库和其他头文件沿用 SDK。修正版已替换本机工具目录中的旧包，沿用旧压缩包文件名。[使用方式及校验值](../05_tools/README.md#rk3576-gcc-gpio-v2) · [SDK 原始源码归档](../07_backups/system_image/sources/README.md)
+
+重新解包后，GCC 仍报告 10.3.1，默认头文件包含 `GPIO_V2_GET_LINE_IOCTL` 和 `GPIO_V2_LINE_SET_VALUES_IOCTL`。原样编译及链接 `rs485TestCopy.c` 返回 0，输出为 64 位 ARM Linux 可执行文件，动态依赖为 `libc.so.6`。编译报告了 `static` 声明顺序和未使用参数的警告。另用 G++ 编译了引用 GPIO v2 的最小示例。板端启动、方向控制及实际 RS485 收发待验证。
