@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1
 
 # 在专用WSL内编译完整系统，并复制到调用者指定的绝对文件路径。
 if [[ $# != 1 || $1 != /* ]]; then
@@ -29,6 +30,7 @@ export RK_SYSTEM_EVIDENCE_DIR="${RK_SYSTEM_EVIDENCE_DIR:-$(dirname "$output")/ch
 cd "$sdk"
 printf 'SDK=%s\nUSER=%s\nCPUSET=%s\n' "$sdk" "$(id -un)" "$cpuset"
 bash "$entry_dir/prepare_rt_kernel.sh"
+python3 "$entry_dir/prepare_board_overlays.py" prepare "$sdk" "$RK_SYSTEM_EVIDENCE_DIR/board_overlays_prepare.json"
 python3 "$entry_dir/prepare_image_sources.py" "$sdk"
 sudo update-binfmts --enable qemu-aarch64
 taskset -c "$cpuset" ./build.sh tspi_3m_rk3576_ubuntu_noble_server_defconfig
@@ -37,6 +39,7 @@ sed -i "s/^RK_UBUNTU_MIRROR=.*/RK_UBUNTU_MIRROR=\"$mirror\"/" output/.config
 sed -i 's/^RK_KERNEL_CFG_FRAGMENTS=.*/RK_KERNEL_CFG_FRAGMENTS="rk3576_panfrost.config rk3576_server_console.config rk3576_image_rt.config"/' output/.config
 printf 'UBUNTU_MIRROR=%s\n' "$mirror"
 taskset -c "$cpuset" ./build.sh all
+bash "$entry_dir/sync_boot_image.sh"
 bash "$entry_dir/finish_image.sh"
 sudo python3 "$entry_dir/verify_image_files.py" "$sdk" "$RK_SYSTEM_EVIDENCE_DIR/packed_image_file_verification.json"
 cp output/.config "$entry_dir/configs/system.config"

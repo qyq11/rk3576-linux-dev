@@ -13,4 +13,6 @@ test -d "$TARGET_DIR/home/rkshare/lckfb"
 chown -hR "$uid:$gid" "$TARGET_DIR/home/rkshare"
 chmod 0700 "$TARGET_DIR/home/rkshare"
 chmod 0750 "$TARGET_DIR/home/rkshare/lckfb" "$TARGET_DIR/home/rkshare/programs"
+python3 "$RK_SDK_DIR/device/rockchip/common/scripts/rk3576-board-overlays.py" \
+    install-rootfs "$RK_SDK_DIR" "$TARGET_DIR" "$RK_OUTDIR/board_overlays_install.json"
 echo 'RK3576_POST_ROOTFS_OWNER_FIX=applied'

@@ -1,0 +1,28 @@
+{
+  "scope": "只编译三份叠加配置；在根文件系统安装阶段再与本轮基准设备树核对。",
+  "passed": 3,
+  "failed": 0,
+  "overlays": [
+    {
+      "source": "can0_m2.dts",
+      "source_sha256": "bfb846e0434d49d72c3c16389a28e7acdc5e87a88f98c51c23776ba6cdf69146",
+      "output": "tspi-3m-can0-m2.dtbo",
+      "sha256": "92c1bdcfecb719bd1e9e04d75cee90dbb994a735fbf8e691ecc3259f4e1d7280",
+      "description": "CAN0的7脚接收和11脚发送"
+    },
+    {
+      "source": "uart_header_five.dts",
+      "source_sha256": "5a237e12765c9f4e5702cfa7cecdb5b3cbc39b85811c4bf01a0d749b6d4cb69b",
+      "output": "tspi-3m-uart-header-five.dtbo",
+      "sha256": "9e720d81dfa456d9824403cd6a02e8f6e9899a9eecf375e0d51226e129ea92a4",
+      "description": "五组串口发送和接收引脚"
+    },
+    {
+      "source": "uart3_485_gpio_pin12.dts",
+      "source_sha256": "ded2ae81fdd6eb6db455964c3534e8094d21fed107b6d4cf0cf4daa7f35fc763",
+      "output": "tspi-3m-uart3-485-gpio-pin12.dtbo",
+      "sha256": "3449ee46cdc47e1777b150a72601064e1d375a690906b58fac53c0a87e4c70d8",
+      "description": "关闭12脚PWM，供程序申请普通GPIO"
+    }
+  ]
+}

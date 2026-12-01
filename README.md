@@ -7,8 +7,8 @@
 | 方向 | 当前范围 | 详细入口 |
 | --- | --- | --- |
 | SN100上位机 | 部分页面和通信已有板A运行证据；完整仪器业务仍待验收 | [源码与构建](06_programs/sn100_host/README.md) · [移植计划](01_docs/plans/sn100_host_migration_plan.md) |
-| 实时内核与接口 | 板A已有实时内核启动和短时延迟测量证据；接口按需接线验证，系统联调仍待完成 | [整体计划](01_docs/plans/development_plan.md) · [实时内核记录](02_records/20261022_preempt_rt.md) |
-| 整机系统镜像 | 完整镜像已编译归档，烧录后的启动与服务待验证 | [系统工程](06_programs/rk3576_system/README.md) · [镜像与使用方法](07_backups/system_image/ubuntu24_server/README.md) |
+| 实时内核与接口 | 板A已有实时内核启动和短时延迟测量证据；接口按需接线验证，系统联调仍待完成 | [整体计划](01_docs/plans/development_plan.md) · [实时内核记录](02_records/20261022_preempt_rt.md) · [板级配置范围](02_records/20261030_system_image.md#board-config-document-20261109) |
+| 整机系统镜像 | 原完整镜像已归档；本次补齐板级构建源码，按用户要求不继续编译，新源码与新板运行待验 | [系统工程](06_programs/rk3576_system/README.md) · [镜像与使用方法](07_backups/system_image/ubuntu24_server/README.md) · [本次源码范围](02_records/20261030_system_image.md#board-source-integration-20261109) |
 
 **板卡分工：**板A用于Qt上位机及后续SN100测试，板B用于小车。两板配置和验证结果分开记录。
 

@@ -1,0 +1,371 @@
+{
+  "scope": "只核对镜像文件与设备树合并结果；新镜像启动及目标新板的GPIO电平、外部通信仍待验证，旧板用户实测结果另记。",
+  "passed": 40,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "overlay_hash:tspi-3m-can0-m2.dtbo",
+      "passed": true,
+      "actual": "92c1bdcfecb719bd1e9e04d75cee90dbb994a735fbf8e691ecc3259f4e1d7280"
+    },
+    {
+      "name": "overlay_hash:tspi-3m-uart-header-five.dtbo",
+      "passed": true,
+      "actual": "9e720d81dfa456d9824403cd6a02e8f6e9899a9eecf375e0d51226e129ea92a4"
+    },
+    {
+      "name": "overlay_hash:tspi-3m-uart3-485-gpio-pin12.dtbo",
+      "passed": true,
+      "actual": "3449ee46cdc47e1777b150a72601064e1d375a690906b58fac53c0a87e4c70d8"
+    },
+    {
+      "name": "overlay_enabled:tspi-3m-can0-m2.dtbo",
+      "passed": true,
+      "actual": "true"
+    },
+    {
+      "name": "overlay_enabled:tspi-3m-uart-header-five.dtbo",
+      "passed": true,
+      "actual": "true"
+    },
+    {
+      "name": "overlay_enabled:tspi-3m-uart3-485-gpio-pin12.dtbo",
+      "passed": true,
+      "actual": "true"
+    },
+    {
+      "name": "overlay_boot_list",
+      "passed": true,
+      "actual": [
+        [
+          "tspi-3m-can0-m2.dtbo",
+          "tspi-3m-uart-header-five.dtbo",
+          "tspi-3m-uart3-485-gpio-pin12.dtbo"
+        ]
+      ]
+    },
+    {
+      "name": "enabled_overlay_files_exist",
+      "passed": true,
+      "actual": [
+        "tspi-3m-can0-m2.dtbo",
+        "tspi-3m-uart-header-five.dtbo",
+        "tspi-3m-uart3-485-gpio-pin12.dtbo"
+      ]
+    },
+    {
+      "name": "overlay_metadata",
+      "passed": true,
+      "actual": "usr/share/rk3576-image/board-overlays.json"
+    },
+    {
+      "name": "overlay_tool_arm64",
+      "passed": true,
+      "actual": "usr/local/bin/ovtree"
+    },
+    {
+      "name": "device_tree:uart3:status",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2ad60000",
+        "actual_hex": "6f6b617900",
+        "expected_hex": "6f6b617900"
+      }
+    },
+    {
+      "name": "device_tree:uart3:pinctrl-names",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2ad60000",
+        "actual_hex": "64656661756c7400",
+        "expected_hex": "64656661756c7400"
+      }
+    },
+    {
+      "name": "device_tree:uart3:pinctrl-0",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2ad60000",
+        "actual_hex": "0000018a",
+        "expected_hex": "0000018a"
+      }
+    },
+    {
+      "name": "pin_assignment:uart3",
+      "passed": true,
+      "actual": [
+        [
+          3,
+          1,
+          9
+        ],
+        [
+          3,
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "device_tree:uart4:status",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2ad70000",
+        "actual_hex": "6f6b617900",
+        "expected_hex": "6f6b617900"
+      }
+    },
+    {
+      "name": "device_tree:uart4:pinctrl-names",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2ad70000",
+        "actual_hex": "64656661756c7400",
+        "expected_hex": "64656661756c7400"
+      }
+    },
+    {
+      "name": "device_tree:uart4:pinctrl-0",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2ad70000",
+        "actual_hex": "0000018b",
+        "expected_hex": "0000018b"
+      }
+    },
+    {
+      "name": "pin_assignment:uart4",
+      "passed": true,
+      "actual": [
+        [
+          2,
+          25,
+          9
+        ],
+        [
+          2,
+          24,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "device_tree:uart7:status",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2ada0000",
+        "actual_hex": "6f6b617900",
+        "expected_hex": "6f6b617900"
+      }
+    },
+    {
+      "name": "device_tree:uart7:pinctrl-names",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2ada0000",
+        "actual_hex": "64656661756c7400",
+        "expected_hex": "64656661756c7400"
+      }
+    },
+    {
+      "name": "device_tree:uart7:pinctrl-0",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2ada0000",
+        "actual_hex": "0000018f",
+        "expected_hex": "0000018f"
+      }
+    },
+    {
+      "name": "pin_assignment:uart7",
+      "passed": true,
+      "actual": [
+        [
+          2,
+          15,
+          9
+        ],
+        [
+          2,
+          14,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "device_tree:uart8:status",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2adb0000",
+        "actual_hex": "6f6b617900",
+        "expected_hex": "6f6b617900"
+      }
+    },
+    {
+      "name": "device_tree:uart8:pinctrl-names",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2adb0000",
+        "actual_hex": "64656661756c7400",
+        "expected_hex": "64656661756c7400"
+      }
+    },
+    {
+      "name": "device_tree:uart8:pinctrl-0",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2adb0000",
+        "actual_hex": "00000190",
+        "expected_hex": "00000190"
+      }
+    },
+    {
+      "name": "pin_assignment:uart8",
+      "passed": true,
+      "actual": [
+        [
+          2,
+          7,
+          9
+        ],
+        [
+          2,
+          6,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "device_tree:uart9:status",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2adc0000",
+        "actual_hex": "6f6b617900",
+        "expected_hex": "6f6b617900"
+      }
+    },
+    {
+      "name": "device_tree:uart9:pinctrl-names",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2adc0000",
+        "actual_hex": "64656661756c7400",
+        "expected_hex": "64656661756c7400"
+      }
+    },
+    {
+      "name": "device_tree:uart9:pinctrl-0",
+      "passed": true,
+      "actual": {
+        "node": "/serial@2adc0000",
+        "actual_hex": "00000191",
+        "expected_hex": "00000191"
+      }
+    },
+    {
+      "name": "pin_assignment:uart9",
+      "passed": true,
+      "actual": [
+        [
+          2,
+          16,
+          9
+        ],
+        [
+          2,
+          17,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "device_tree:can0:status",
+      "passed": true,
+      "actual": {
+        "node": "/can@2ac00000",
+        "actual_hex": "6f6b617900",
+        "expected_hex": "6f6b617900"
+      }
+    },
+    {
+      "name": "device_tree:can0:pinctrl-names",
+      "passed": true,
+      "actual": {
+        "node": "/can@2ac00000",
+        "actual_hex": "64656661756c7400",
+        "expected_hex": "64656661756c7400"
+      }
+    },
+    {
+      "name": "device_tree:can0:pinctrl-0",
+      "passed": true,
+      "actual": {
+        "node": "/can@2ac00000",
+        "actual_hex": "0000014a",
+        "expected_hex": "0000014a"
+      }
+    },
+    {
+      "name": "pin_assignment:can0",
+      "passed": true,
+      "actual": [
+        [
+          4,
+          6,
+          13
+        ],
+        [
+          4,
+          4,
+          13
+        ]
+      ]
+    },
+    {
+      "name": "device_tree:i2c7:status",
+      "passed": true,
+      "actual": {
+        "node": "/i2c@2aca0000",
+        "actual_hex": "64697361626c656400",
+        "expected_hex": "64697361626c656400"
+      }
+    },
+    {
+      "name": "device_tree:i2c8:status",
+      "passed": true,
+      "actual": {
+        "node": "/i2c@2acb0000",
+        "actual_hex": "64697361626c656400",
+        "expected_hex": "64697361626c656400"
+      }
+    },
+    {
+      "name": "device_tree:pwm1_6ch_1:status",
+      "passed": true,
+      "actual": {
+        "node": "/pwm@2add1000",
+        "actual_hex": "64697361626c656400",
+        "expected_hex": "64697361626c656400"
+      }
+    },
+    {
+      "name": "device_tree:spi1:second_device_disabled",
+      "passed": true,
+      "actual": "/spi@2ad00000"
+    },
+    {
+      "name": "device_tree:spi1:pinctrl-0",
+      "passed": true,
+      "actual": {
+        "node": "/spi@2ad00000",
+        "actual_hex": "0000017d0000017f",
+        "expected_hex": "0000017d0000017f"
+      }
+    },
+    {
+      "name": "device_tree:no_unrelated_changes",
+      "passed": true,
+      "actual": []
+    }
+  ]
+}

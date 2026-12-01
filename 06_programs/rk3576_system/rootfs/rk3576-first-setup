@@ -3,8 +3,17 @@ set -euo pipefail
 if [[ $EUID != 0 ]]; then
     exec sudo -- "$0" "$@"
 fi
-printf '为lckfb设置Samba共享密码。密码只保存在这块板子上，不写入通用镜像。\n'
-smbpasswd -a lckfb
+if [[ ! -t 0 ]]; then
+    printf '请在新板的交互终端运行，以便现场输入密码。\n' >&2
+    exit 2
+fi
+printf '为这块新板设置root系统密码，随后再设置root文件共享密码。\n'
+printf '密码只保存在当前板上，不写入通用镜像。两项可按实际需要分别设置。\n'
+passwd root
+smbpasswd -a root
+smbpasswd -e root
 systemctl enable --now smbd.service nmbd.service
-printf '\n共享账号已设置。Windows资源管理器中打开：\\\\192.168.100.123\\rkshare\n'
-printf '当前用户主目录：/home/rkshare/lckfb\n'
+printf '\nroot系统账号和共享账号已设置。\n'
+printf 'SSH入口：ssh root@192.168.100.123；root主目录：/root。\n'
+printf 'Windows资源管理器中打开：\\\\192.168.100.123\\rkshare，账号输入root。\n'
+printf '普通用户lckfb的主目录仍为/home/rkshare/lckfb。\n'
